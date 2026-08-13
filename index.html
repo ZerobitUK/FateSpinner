@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spin the Wheel - Dynamic Random Choice Generator</title>
+  <meta name="description" content="A dynamic, beautifully animated spin the wheel website. Enter a list of names, customize options, and let fate decide your next volunteer with sound effects and confetti.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons (loaded via CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars-bg"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <h1 class="logo-text">Fate<span class="highlight">Spinner</span></h1>
+      <p id="witty-headline" class="subtitle">No Volunteers? Spin the wheel!</p>
+    </header>
+
+    <div class="grid-layout">
+      <!-- Controls Panel -->
+      <section class="panel glass-panel controls-panel">
+        <div class="panel-header">
+          <i class="fa-solid fa-users icon-neon"></i>
+          <h2>Participants</h2>
+        </div>
+        
+        <div class="input-group flex-grow">
+          <label for="names-textarea">Names List (one per line)</label>
+          <textarea id="names-textarea" placeholder="Enter one name per line..."></textarea>
+        </div>
+
+        <div class="button-grid">
+          <button id="shuffle-btn" class="btn btn-secondary">
+            <i class="fa-solid fa-shuffle"></i> Shuffle
+          </button>
+          <button id="clear-btn" class="btn btn-danger">
+            <i class="fa-solid fa-trash-can"></i> Clear
+          </button>
+        </div>
+
+        <button id="reset-game-btn" class="btn btn-accent hidden" style="width: 100%; margin-bottom: 1.5rem;">
+          <i class="fa-solid fa-arrows-rotate"></i> Restore Original List
+        </button>
+
+        <div class="settings-section">
+          <h3><i class="fa-solid fa-sliders"></i> Game Settings</h3>
+          <div class="toggle-container" style="margin-bottom: 0.75rem;">
+            <label class="toggle-switch">
+              <input type="checkbox" id="elimination-toggle">
+              <span class="slider"></span>
+            </label>
+            <span class="toggle-label">Elimination Mode (Last Standing)</span>
+          </div>
+          <div class="toggle-container">
+            <label class="toggle-switch">
+              <input type="checkbox" id="sound-toggle" checked>
+              <span class="slider"></span>
+            </label>
+            <span class="toggle-label">Synthesized Sound Effects</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wheel Visualizer Panel -->
+      <section class="panel glass-panel wheel-panel">
+        <div class="wheel-outer-container">
+          <div class="pointer-indicator">
+            <i class="fa-solid fa-location-pin"></i>
+          </div>
+          <div class="wheel-canvas-container">
+            <canvas id="wheel-canvas" width="550" height="550"></canvas>
+            <button id="spin-btn" class="spin-center-button">SPIN</button>
+          </div>
+        </div>
+        
+        <div class="info-footer">
+          <p id="total-count">0 options on the wheel</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Winner Modal Overlay -->
+  <div id="winner-modal" class="modal-overlay hidden" aria-modal="true" role="dialog">
+    <canvas id="modal-confetti"></canvas>
+    <div class="modal-content glass-panel glow-purple">
+      <div class="modal-body">
+        <div class="trophy-icon">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <p class="winner-label">And the winner is...</p>
+        <h2 id="winner-name">John Doe</h2>
+        <p id="winner-witty-remark" class="winner-remark">They were chosen by divine alignment!</p>
+        
+        <div id="remaining-container" class="remaining-names-box hidden">
+          <p class="remaining-title">Remaining Candidates:</p>
+          <div id="remaining-list" class="remaining-list-badges"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="modal-spin-again" class="btn btn-primary">
+            <i class="fa-solid fa-rotate-right"></i> Spin Again
+          </button>
+          <button id="modal-remove-spin" class="btn btn-accent">
+            <i class="fa-solid fa-user-minus"></i> Remove & Spin
+          </button>
+          <button id="modal-close" class="btn btn-secondary">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
